@@ -1,66 +1,80 @@
-#include "../includes/ft_printf.h"
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   ft_print_text.c                                    :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: blamotte <marvin@42.fr>                    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/12/04 02:44:32 by blamotte          #+#    #+#             */
+/*   Updated: 2025/12/04 05:18:41 by blamotte         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
 
-void ft_handle_char(t_format *tab)
+#include "ft_printf.h"
+
+void	ft_print_char(t_data *list)
 {
-    char c;
+	char	c;
 
-    c = va_arg(tab->args, int);
-    if (tab->wdt > 1 && !tab->dash)
-    {
-        while (tab->wdt > 1)
-        {
-            ft_putchar_buf(' ', tab);
-            tab->wdt--;
-        }
-    }
-    ft_putchar_buf(c, tab);
-    if (tab->wdt > 1 && tab->dash)
-    {
-        while (tab->wdt > 1)
-        {
-            ft_putchar_buf(' ', tab);
-            tab->wdt--;
-        }
-    }
+	c = va_arg(list->args, int);
+	if (list->width > 1 && !list->dash)
+	{
+		while (list->width > 1)
+		{
+			ft_putchar_buffer(' ', list);
+			list->width--;
+		}
+	}
+	ft_putchar_buffer(c, list);
+	if (list->width > 1 && list->dash)
+	{
+		while (list->width > 1)
+		{
+			ft_putchar_buffer(' ', list);
+			list->width--;
+		}
+	}
 }
 
-void ft_handle_str(t_format *tab)
+void	ft_print_spaces(int len, t_data *list)
 {
-    char    *s;
-    int     len;
-    int     i;
-
-    s = va_arg(tab->args, char *);
-    if (!s)
-        s = NULL;
-    len = ft_strlen(s);
-    if (tab->pnt && tab->prc < len)
-        len = tab->prc;
-    if (tab->wdt > len && !tab->dash)
-    {
-        while (tab->wdt > len)
-        {
-            ft_putchar_buf(' ', tab);
-            tab->wdt--;
-        }
-    }
-    i = 0;
-    while (i < len)
-    {
-        ft_putchar_buf(s[i], tab);
-        i++;
-    }
-    if (tab->wdt > len && tab->dash)
-    {
-        while (tab->wdt > len)
-        {
-            ft_putchar_buf(' ', tab);
-            tab->wdt--;
-        }
-    }
+	while (list->width > len)
+	{
+		ft_putchar_buffer(' ', list);
+		list->width--;
+	}
 }
 
-void ft_print_percent(t_format *tab)
+void	ft_print_str(t_data *list)
 {
-    ft_putchar_buf('%', tab);
+	char	*s;
+	int		len;
+	int		i;
+
+	s = va_arg(list->args, char *);
+	if (!s)
+	{
+		if (list->point && list->precision < 6)
+			s = "";
+		else
+			s = "(null)";
+	}
+	len = ft_strlen(s);
+	if (list->point && list->precision < len)
+		len = list->precision;
+	if (list->width > len && !list->dash)
+		ft_print_spaces(len, list);
+	i = 0;
+	while (i < len)
+	{
+		ft_putchar_buffer(s[i], list);
+		i++;
+	}
+	if (list->width > len && list->dash)
+		ft_print_spaces(len, list);
+}
+
+void	ft_print_percent(t_data *list)
+{
+	ft_putchar_buffer('%', list);
 }

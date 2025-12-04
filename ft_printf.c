@@ -1,40 +1,51 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   ft_printf.c                                        :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: blamotte <marvin@42.fr>                    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/12/04 02:47:23 by blamotte          #+#    #+#             */
+/*   Updated: 2025/12/04 02:48:06 by blamotte         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "ft_printf.h"
 
-void ft_reset_tab(t_format *tab)
+void	ft_reset_list(t_data *list)
 {
-    tab->width = 0;
-    tab->precision = 0;
-    tab->zero = 0;
-    tab->pnt = 0;
-    tab->dash = 0;
-    tab->plus = 0;
-    tab->space = 0;
-    tab->hash = 0;
+	list->width = 0;
+	list->precision = 0;
+	list->zero = 0;
+	list->point = 0;
+	list->dash = 0;
+	list->plus = 0;
+	list->space = 0;
+	list->hash = 0;
 }
 
-int ft_printf(const char *s, ...)
+int	ft_printf(const char *s, ...)
 {
-    t_format    tab;
+	t_data	list;
 
-    tab.index_buffer = 0;
-    tab.len = 0;
-    va_start(tab.args, s);
-
-    while (*s)
-    {
-        if (*s == '%')
-        {
-            s++;
-            ft_reset_tab(&tab);
-            s = parse_format(s, &tab);
-        }
-        else
-        {
-            ft_putchar_buf(*s, &tab);
-            s++;
-        }
-    }
-    ft_flush(&tab);
-    va_end(tab.args);
-    return (tab.len);
+	list.index_buffer = 0;
+	list.len = 0;
+	va_start(list.args, s);
+	while (*s)
+	{
+		if (*s == '%')
+		{
+			s++;
+			ft_reset_list(&list);
+			s = parsing_s(s, &list);
+		}
+		else
+		{
+			ft_putchar_buffer(*s, &list);
+			s++;
+		}
+	}
+	ft_flush(&list);
+	va_end(list.args);
+	return (list.len);
 }
