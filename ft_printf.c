@@ -30,6 +30,8 @@ int	ft_printf(const char *s, ...)
 
 	list.index_buffer = 0;
 	list.len = 0;
+	if (!s)
+		return (-1);
 	va_start(list.args, s);
 	while (*s)
 	{
